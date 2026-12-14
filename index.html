@@ -25,6 +25,9 @@ button{box-shadow:0 4px 0 #c98a00}button:active{transform:translateY(3px);box-sh
 #top{position:fixed;left:50%;transform:translateX(-50%);top:env(safe-area-inset-top,0px);width:100%;max-width:480px;box-sizing:border-box;padding:12px;display:flex;justify-content:space-between;align-items:center}#top span{background:#2b2157cc;color:#ffd93d;border-radius:20px;padding:9px 15px;font:700 18px Fredoka,system-ui,sans-serif}
 #top button,#home{width:48px;height:48px;padding:11px;border-radius:50%;background:#fff;box-shadow:0 4px 0 #0004;display:grid;place-items:center}#home{position:fixed;left:50%;margin-left:-28px;width:56px;height:56px}#home[hidden],#top[hidden]{display:none}svg{width:100%;height:100%;fill:none;stroke:#2b2157;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 </style>
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#2b2157">
+<link rel="apple-touch-icon" href="./icon-192.png">
 </head>
 <body>
 <canvas id="c" aria-label="Jogo Pulo nas Nuvens"></canvas>
@@ -469,5 +472,6 @@ let last=performance.now();
 function loop(now){const dt=Math.min(.033,(now-last)/1000);last=now;t+=dt;update(dt);net();soundtrack();draw();bar.hidden=topb.hidden=state!='menu';coinsEl.textContent='🪙 '+save.w;homeb.hidden=!(state=='over'&&t-deadAt>.6);if(!homeb.hidden)homeb.style.top=c.getBoundingClientRect().top+(H*.7+22)*c.clientWidth/W+'px';requestAnimationFrame(loop)}
 goHome();requestAnimationFrame(loop);
 </script>
+<script>if("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(console.error);</script>
 </body>
 </html>
